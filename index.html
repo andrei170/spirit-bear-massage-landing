@@ -17,12 +17,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:linear-gradient(135deg,#14302a 0%,#22483d 48%,#356b5b 100%)}
-  .hero .glowa{position:absolute;right:-160px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(231,184,135,.22),transparent 65%)}
-  .hero .glowb{position:absolute;left:-180px;bottom:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(53,107,91,.55),transparent 70%)}
-  .hero .leaf{position:absolute;right:6%;bottom:-40px;width:420px;height:420px;color:#3f7d63;opacity:.16}
-  .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:70px;padding-top:60px}
+  .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#14302a}
+  .hero-bg{position:absolute;inset:0;background:url('assets/img/hero-forest.jpg') center/cover;transform:scale(1.05);animation:heroZoom 18s ease-out both}
+  @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,20,.9) 0%,rgba(15,40,32,.7) 46%,rgba(20,48,40,.42) 78%,rgba(15,40,32,.66) 100%)}
+  .hero-scrim2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,26,20,.85) 0%,transparent 42%)}
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:74px;padding-top:60px}
   @keyframes heroUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .scrolldown{position:absolute;right:34px;bottom:30px;z-index:2;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#d7e3d9;writing-mode:vertical-rl;display:flex;align-items:center;gap:10px;opacity:.85}
+  .scrolldown::after{content:"";width:1px;height:38px;background:rgba(255,255,255,.55);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
   .hero .est-tag{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.4);border-radius:40px;padding:7px 16px;font-size:.8rem;font-weight:600;letter-spacing:.02em;margin-bottom:22px;backdrop-filter:blur(4px);background:rgba(255,255,255,.08);animation:heroUp .7s .1s both}
   .hero h1{color:#fff;max-width:17ch;text-shadow:0 2px 30px rgba(0,0,0,.25);animation:heroUp .8s .25s both}
   .hero h1 em{color:var(--gold);font-style:italic;font-weight:500}
@@ -32,7 +36,7 @@
   .hero-strip{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);animation:heroUp .8s .7s both}
   .hero-strip .hs{display:flex;align-items:center;gap:11px;font-size:.92rem;color:#dceadf}
   .hero-strip .hs b{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;color:#fff;line-height:1.05}
-  @media(max-width:760px){.hero{min-height:86vh}.hero-sub{font-size:1.08rem}.hero .leaf{display:none}}
+  @media(max-width:760px){.hero{min-height:88vh}.hero-sub{font-size:1.08rem}.scrolldown{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -101,8 +105,9 @@
 
 <!-- Hero -->
 <header class="hero" id="main">
-  <div class="glowa"></div><div class="glowb"></div>
-  <svg class="leaf" viewBox="0 0 512 512" aria-hidden="true"><use href="#i-leaf"></use></svg>
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-scrim2"></div>
   <div class="wrap">
     <div class="est-tag"><svg class="ic ic-fill maple"><use href="#i-leaf"></use></svg> Edmonton, Alberta &middot; Nita Sankar, RMT</div>
     <h1>Massage you can <em>breathe through.</em> Completely fragrance-free.</h1>
@@ -118,6 +123,7 @@
       <div class="hs"><svg class="ic ic-fill" style="font-size:1.3rem;color:var(--gold)"><use href="#i-heart"></use></svg><span>Built for<br>sensitive bodies</span></div>
     </div>
   </div>
+  <div class="scrolldown">Scroll</div>
 </header>
 
 <!-- Trust strip -->
@@ -153,6 +159,7 @@
       </div>
       <div class="local-panel rv">
         <div class="top">
+          <img loading="lazy" decoding="async" src="assets/img/svc-rmt.jpg" alt="Registered massage therapy in a scent-free room">
           <div class="ov"></div>
           <div class="badge"><span class="dotpulse"></span> Booking online</div>
           <div class="nm"><div class="city">Spirit Bear</div><div class="prov">Edmonton, Alberta</div></div>
@@ -187,6 +194,35 @@
   </div>
 </section>
 
+<!-- Comparison -->
+<section>
+  <div class="wrap">
+    <div class="shead cen"><div class="kicker cen">The honest difference</div><h2>A typical spa, and <em>Spirit Bear.</em></h2><p class="lead" style="margin:14px auto 0">Same idea, opposite experience. If any of the left column has ever ruined a massage for you, the right column is why people find us.</p></div>
+    <div class="cmp-grid">
+      <div class="cmp bad rv">
+        <div class="cmp-h"><div class="ic-box"><svg class="ic ic-line"><use href="#i-wind"></use></svg></div><div class="tag">A typical scented spa</div></div>
+        <ul>
+          <li><svg class="ic ic-line"><use href="#i-plus"></use></svg> Diffusers, perfume and scented candles in the air</li>
+          <li><svg class="ic ic-line"><use href="#i-plus"></use></svg> Scented oils and lotions on your skin</li>
+          <li><svg class="ic ic-line"><use href="#i-plus"></use></svg> Linens washed in perfumed detergent</li>
+          <li><svg class="ic ic-line"><use href="#i-plus"></use></svg> A headache or flare-up that follows you home</li>
+          <li><svg class="ic ic-line"><use href="#i-plus"></use></svg> "Unscented" that still sets you off</li>
+        </ul>
+      </div>
+      <div class="cmp good rv">
+        <div class="cmp-h"><div class="ic-box"><svg class="ic ic-fill"><use href="#i-leaf"></use></svg></div><div class="tag">Spirit Bear</div></div>
+        <ul>
+          <li><svg class="ic ic-line"><use href="#i-check"></use></svg> Clean air, no diffusers, no perfume, no candles</li>
+          <li><svg class="ic ic-line"><use href="#i-check"></use></svg> Fragrance-free, chemical-free lotions</li>
+          <li><svg class="ic ic-line"><use href="#i-check"></use></svg> Linens washed without scent or softener</li>
+          <li><svg class="ic ic-line"><use href="#i-check"></use></svg> You leave feeling better, not worse</li>
+          <li><svg class="ic ic-line"><use href="#i-check"></use></svg> Truly fragrance-free, held every appointment</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Dark feature: the promise -->
 <section class="fin">
   <div class="wrap">
@@ -210,11 +246,22 @@
   </div>
 </section>
 
+<!-- Nature band -->
+<section class="band">
+  <div class="bg" style="background-image:url('assets/img/forest.jpg')"></div>
+  <div class="scrim"></div>
+  <div class="wrap">
+    <div class="quotemark">&ldquo;</div>
+    <h2>The calm of clean air, brought indoors.</h2>
+    <p>The Spirit Bear is the rare white bear of the Pacific coast, a symbol of clean wilderness. The name is the standard: a space as clear and unclouded as a walk in the forest.</p>
+  </div>
+</section>
+
 <!-- Story teaser -->
 <section class="story">
   <div class="wrap">
     <div class="story-figure rv">
-      <div class="ph"><div class="ph-note">Photo of Nita / the scent-free treatment room</div></div>
+      <div class="ph"><img loading="lazy" decoding="async" src="assets/img/room2.jpg" alt="Registered massage therapy at Spirit Bear"><div class="ph-note">Demo image. A photo of Nita and the room goes here.</div></div>
       <div class="est"><div class="yr">RMT</div><div class="sub">Registered Massage Therapist</div></div>
     </div>
     <div>
@@ -259,6 +306,8 @@
 
 <!-- Final CTA -->
 <section class="final">
+  <div class="final-img" style="background-image:url('assets/img/hero-forest.jpg')"></div>
+  <div class="final-scrim"></div>
   <div class="wrap">
     <div class="kicker cen" style="color:var(--gold)">Room to breathe. Real relief.</div>
     <h2>Book a fragrance-free massage in Edmonton.</h2>
